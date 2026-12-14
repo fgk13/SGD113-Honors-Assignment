@@ -1,0 +1,55 @@
+//My program is a simple number guessing game that generates a random number between 1 and 100
+//It will keep going until the user guesses the correct number
+//
+//MS Copilot AI halped on making the checkguess function, writing the if, else if, and else statements. Also, the Ai helped on the Console.WriteLine text
+//as well as already suggesting the while loop in the main function after creating the basic structure of the checkguess function.
+
+using Microsoft.VisualBasic;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+
+namespace SGD113_Honors_assignment
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            int answer = new Random().Next(1, 101);
+            int guess = 0;
+            Console.WriteLine("Welcome to the Number Guessing Game! \nGuess a number between 1 and 100:");
+
+            while (guess != answer)
+            {
+               
+                guess = int.Parse(Console.ReadLine());
+                if (guess < 1 || guess > 100)
+                {
+                    Console.WriteLine("Invalid input. Please enter a number between 1 and 100.");
+                    guess = 0;
+                } else
+                {
+                    checkguess(guess, answer);
+                }
+            }
+        }
+        static void checkguess(int guess, int answer)
+        {
+            if (guess == answer)
+            {
+                Console.WriteLine("You guessed the correct number!");
+                Console.ReadLine();
+            }
+            else if (guess < answer)
+            {
+                Console.WriteLine("Your guess is too low. Try again.");
+            }
+            else
+            {
+                Console.WriteLine("Your guess is too high. Try again.");
+            }
+        }
+    }
+}
